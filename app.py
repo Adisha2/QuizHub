@@ -241,5 +241,7 @@ def sock_disconnect():
     for pin,r in list(ROOMS.items()):
         if request.sid in r['players']: r['players'].pop(request.sid,None); socketio.emit('players_update',{'players':board(r)},to=pin)
 
-if __name__=='__main__':
-    init_db(); socketio.run(app,host='127.0.0.1',port=5000,debug=True,allow_unsafe_werkzeug=True)
+init_db()
+
+if __name__ == '__main__':
+    socketio.run(app, host='127.0.0.1', port=5000, debug=True)
